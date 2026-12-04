@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Tide — a word game against the rising sea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="wave" aria-hidden="true">🌊</span>
+      <h1>LETTER TIDE</h1>
+      <span class="tagline">spell words before the sea swallows the board</span>
+    </div>
+    <button id="helpBtn" class="btn ghost" type="button">How to play</button>
+  </header>
+
+  <main class="layout">
+    <section class="board-side">
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board"></div>
+        <div class="water" id="water" aria-hidden="true"></div>
+        <div class="toasts" id="toasts" aria-hidden="true"></div>
+      </div>
+      <div class="tide-meter">
+        <div class="tide-fill" id="tideFill"></div>
+        <span class="tide-label" id="tideLabel">Next rise in 15s</span>
+      </div>
+      <div class="spell-line">
+        <span id="currentWord" class="current-word">—</span>
+        <span id="currentPoints" class="current-points"></span>
+      </div>
+      <p id="message" class="message">Spell a word — drag across letters, or type.</p>
+    </section>
+
+    <aside class="panel">
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score">0</span></div>
+        <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-value" id="level">1</span></div>
+        <div class="stat"><span class="stat-label">WORDS</span><span class="stat-value" id="wordsCount">0</span></div>
+        <div class="stat"><span class="stat-label">BEST WORD</span><span class="stat-value small" id="bestWord">—</span></div>
+      </div>
+      <div id="chainBadge" class="chain hidden">COMBO x2</div>
+      <div class="actions">
+        <button id="hintBtn" class="btn" type="button">💡 Hint · 100 pts</button>
+        <button id="shuffleBtn" class="btn" type="button">🔀 Shuffle · 150 pts</button>
+      </div>
+      <h2>Found words</h2>
+      <ul id="foundList" class="found"></ul>
+      <p class="tip">Longer words pay more — and push the tide back further. Chains within 6 seconds pay +25% each step.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">Letter Tide · drag or type to spell · Enter plays a word · Esc clears</footer>
+
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <h2>🌊 LETTER TIDE</h2>
+      <p class="lede">A word game against the rising sea. The tide climbs one row every few seconds — <b>every word you spell pushes the water back down</b>.</p>
+      <h3>How to play</h3>
+      <ul class="rules">
+        <li><b>Spell words</b> of 3 letters or more from neighbouring tiles — drag across them with the mouse, or just type the letters.</li>
+        <li><b>Press Enter</b> (or lift the mouse) to play a word. <b>Esc</b> clears your pick.</li>
+        <li><b>Longer words pay more</b> — and drain more water. Words found within 6 seconds chain into a combo.</li>
+        <li><b>Flooded rows can't be played.</b> If the water reaches the top row, the board drowns and the game ends.</li>
+        <li><b>Hint</b> (100 pts) reveals a word on the board. <b>Shuffle</b> (150 pts) re-deals the dry letters.</li>
+      </ul>
+      <p class="twist">The twist: the board never runs out of letters — the sea does. You are not racing a clock, you are holding back the tide with vocabulary.</p>
+      <button id="startBtn" class="btn big" type="button">▶ Start playing</button>
+      <p id="bestScore" class="best"></p>
+    </div>
+  </div>
+
+  <div id="overOverlay" class="overlay hidden">
+    <div class="card">
+      <h2>🌊 THE TIDE TOOK THE BOARD</h2>
+      <p class="lede">The water reached the top row. Your words held it back as long as they could.</p>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-label">FINAL SCORE</span><span class="stat-value" id="finalScore">0</span></div>
+        <div class="stat"><span class="stat-label">WORDS</span><span class="stat-value" id="finalWords">0</span></div>
+        <div class="stat"><span class="stat-label">BEST WORD</span><span class="stat-value small" id="finalBest">—</span></div>
+        <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-value" id="finalLevel">1</span></div>
+      </div>
+      <button id="againBtn" class="btn big" type="button">↻ Play again</button>
+      <button id="menuBtn" class="btn ghost" type="button">How to play</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
